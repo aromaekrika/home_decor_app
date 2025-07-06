@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Shop — Decora{% endblock %}
+{% block content %}
+<h1>Shop</h1>
+<p class="muted">All products are uploaded by the store admin. Images come from your local system and are saved to <code>static/uploads/</code>.</p>
+
+<div class="grid cols-3">
+  {% for p in products %}
+  <article class="card">
+    {% if p.image_url %}
+      <img class="media" src="{{ p.image_url }}" alt="{{ p.name }}">
+    {% else %}
+      <div class="media"></div>
+    {% endif %}
+    <div class="body">
+      <h3 style="margin:0 0 6px">{{ p.name }}</h3>
+      <p class="muted" style="margin:0 0 8px">{{ p.description }}</p>
+      <div class="price">₦{{ "%.2f"|format(p.price) }}</div>
+    </div>
+  </article>
+  {% else %}
+    <p class="muted">No products available yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

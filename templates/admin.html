@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Admin — Decora{% endblock %}
+{% block content %}
+<h1>Admin</h1>
+
+{% if view == "list" %}
+  <div class="actions" style="margin-bottom:12px">
+    <a class="btn" href="{{ url_for('product_new') }}">+ New Product</a>
+  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th style="width:80px">Image</th>
+        <th>Name</th>
+        <th style="width:120px">Price</th>
+        <th>Description</th>
+        <th style="width:160px">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for p in products %}
+      <tr>
+        <td>
+          {% if p.image_url %}<img src="{{ p.image_url }}" alt="" style="width:72px;height:54px;object-fit:cover;border-radius:8px">{% endif %}
+        </td>
+        <td>{{ p.name }}</td>
+        <td>₦{{ "%.2f"|format(p.price) }}</td>
+        <td class="muted">{{ p.description[:120] }}{% if p.description|length>120 %}...{% endif %}</td>
+        <td>
+          <div class="actions">
+            <a class="btn outline" href="{{ url_for('product_edit', pid=p.id) }}">Edit</a>
+            <form action="{{ url_for('product_delete', pid=p.id) }}" method="post" onsubmit="return confirm('Delete this product?')">
+              <button class="btn" type="submit">Delete</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="muted">No products yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+{% elif view == "form" %}
+  <a href="{{ url_for('admin') }}">&larr; Back</a>
+  <h2 style="margin-top:8px">{{ 'New Product' if mode=='new' else 'Edit Product' }}</h2>
+  <form method="post" enctype="multipart/form-data" novalidate style="max-width:760px">
+    {{ form.csrf_token }}
+    <div>
+      <label for="name">Name</label>
+      {{ form.name(id="name") }}
+      {% for e in form.name.errors %}<div class="muted">• {{ e }}</div>{% endfor %}
+    </div>
+    <div>
+      <label for="description">Description</label>
+      {{ form.description(id="description") }}
+      {% for e in form.description.errors %}<div class="muted">• {{ e }}</div>{% endfor %}
+    </div>
+    <div class="row">
+      <div>
+        <label for="price">Price (₦)</label>
+        {{ form.price(id="price") }}
+        {% for e in form.price.errors %}<div class="muted">• {{ e }}</div>{% endfor %}
+      </div>
+      <div>
+        <label for="image_file">Upload Image</label>
+        {{ form.image_file(id="image_file") }}
+        <div class="muted" style="font-size:12px">Accepted: jpg, jpeg, png, gif, webp</div>
+        {% for e in form.image_file.errors %}<div class="muted">• {{ e }}</div>{% endfor %}
+      </div>
+    </div>
+    <div class="actions">
+      {{ form.submit(class_="btn") }}
+      <a href="{{ url_for('admin') }}" class="btn outline">Cancel</a>
+    </div>
+  </form>
+{% endif %}
+
+{% endblock %}

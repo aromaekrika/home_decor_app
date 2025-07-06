@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Login — Decora{% endblock %}
+{% block content %}
+<h1>Admin Login</h1>
+<form method="post" novalidate style="max-width:420px">
+  {{ form.csrf_token }}
+  <div>
+    <label for="username">Username</label>
+    {{ form.username(id="username") }}
+    {% for e in form.username.errors %}<div class="muted">• {{ e }}</div>{% endfor %}
+  </div>
+  <div>
+    <label for="password">Password</label>
+    {{ form.password(id="password") }}
+    {% for e in form.password.errors %}<div class="muted">• {{ e }}</div>{% endfor %}
+  </div>
+  <div class="actions">
+    {{ form.submit(class_="btn") }}
+  </div>
+</form>
+{% endblock %}

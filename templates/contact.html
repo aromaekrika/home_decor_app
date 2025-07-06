@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Contact — Decora{% endblock %}
+{% block content %}
+<h1>Contact</h1>
+<p class="muted">Have a question or custom styling request? Send us a note.</p>
+
+<form method="post" novalidate>
+  {{ form.csrf_token }}
+  <div class="row">
+    <div>
+      <label for="name">Name</label>
+      {{ form.name(id="name") }}
+      {% for e in form.name.errors %}<div class="muted">• {{ e }}</div>{% endfor %}
+    </div>
+    <div>
+      <label for="email">Email</label>
+      {{ form.email(id="email") }}
+      {% for e in form.email.errors %}<div class="muted">• {{ e }}</div>{% endfor %}
+    </div>
+  </div>
+  <div>
+    <label for="message">Message</label>
+    {{ form.message(id="message") }}
+    {% for e in form.message.errors %}<div class="muted">• {{ e }}</div>{% endfor %}
+  </div>
+  <div class="actions">
+    {{ form.submit(class_="btn") }}
+  </div>
+</form>
+{% endblock %}

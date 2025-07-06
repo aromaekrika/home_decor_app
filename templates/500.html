@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Server Error — Decora{% endblock %}
+{% block content %}
+  <h1>Something went wrong.</h1>
+  <p class="muted">Please try again shortly.</p>
+  <a class="btn" href="{{ url_for('home') }}">Go Home</a>
+{% endblock %}
